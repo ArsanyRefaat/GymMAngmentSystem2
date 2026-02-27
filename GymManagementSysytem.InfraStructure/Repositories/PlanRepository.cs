@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSysytem.InfraStructure.Repositories;
 
-public class PlanRepository : GenaricRepository<Plan>, IPlanRepository
+public class PlanRepository : GenaricRepository<PlanMember>, IPlanRepository
 {
     public PlanRepository(GymDbContext Context) : base(Context)
     {

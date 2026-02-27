@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GymManagementSysytem.InfraStructure.Migrations
 {
     [DbContext(typeof(GymDbContext))]
-    [Migration("20260219001759_IntialMigration")]
+    [Migration("20260220233218_IntialMigration")]
     partial class IntialMigration
     {
         /// <inheritdoc />
@@ -59,8 +59,8 @@ namespace GymManagementSysytem.InfraStructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<double>("Height")
-                        .HasColumnType("float");
+                    b.Property<decimal>("Height")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
@@ -68,8 +68,8 @@ namespace GymManagementSysytem.InfraStructure.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<double>("Weight")
-                        .HasColumnType("float");
+                    b.Property<decimal>("Weight")
+                        .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
 
@@ -205,7 +205,7 @@ namespace GymManagementSysytem.InfraStructure.Migrations
                     b.ToTable("MemberSessions");
                 });
 
-            modelBuilder.Entity("GymManagementSysytem.InfraStructure.Enities.Plan", b =>
+            modelBuilder.Entity("GymManagementSysytem.InfraStructure.Enities.PlanMember", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -405,7 +405,7 @@ namespace GymManagementSysytem.InfraStructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("GymManagementSysytem.InfraStructure.Enities.Plan", "Plan")
+                    b.HasOne("GymManagementSysytem.InfraStructure.Enities.PlanMember", "Plan")
                         .WithMany("MemberPlans")
                         .HasForeignKey("PlanId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -502,7 +502,7 @@ namespace GymManagementSysytem.InfraStructure.Migrations
                     b.Navigation("MemberSessions");
                 });
 
-            modelBuilder.Entity("GymManagementSysytem.InfraStructure.Enities.Plan", b =>
+            modelBuilder.Entity("GymManagementSysytem.InfraStructure.Enities.PlanMember", b =>
                 {
                     b.Navigation("MemberPlans");
                 });

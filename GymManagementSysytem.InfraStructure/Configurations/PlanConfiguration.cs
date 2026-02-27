@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GymManagementSysytem.InfraStructure.Configurations;
 
-public class PlanConfiguration : IEntityTypeConfiguration<Plan>
+public class PlanConfiguration : IEntityTypeConfiguration<PlanMember>
 {
-    public void Configure(EntityTypeBuilder<Plan> builder)
+    public void Configure(EntityTypeBuilder<PlanMember> builder)
     {
         builder.Property(p => p.Name)
             .IsRequired()

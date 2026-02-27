@@ -1,13 +1,12 @@
-﻿using GymManagementSysytem.InfraStructure.Enities;
-using GymManagementSysytem.InfraStructure.Interfaces;
+﻿using AutoMapper;
+using GymManagementSysytem.InfraStructure.Enities;
 using GymManagementSysytem.InfraStructure.UOW;
 using GymMangementSystem.Domain.Interfaces;
 using GymMangementSystem.Domain.ViewModels.Members;
-using System.Numerics;
 
 namespace GymMangementSystem.Domain.Services;
 
-public class MemberServices(IUnitOfWork unitOfWork) : IMembersServices
+public class MemberServices(IUnitOfWork unitOfWork, IMapper mapper) : IMembersServices
 {
     public async Task<bool> Create(CreateMemberViewModel model)
     {
@@ -17,30 +16,7 @@ public class MemberServices(IUnitOfWork unitOfWork) : IMembersServices
             return false;
         }
 
-        var newMember = new Member
-        {
-            Name = model.Name,
-            Email = model.Email,
-            Phone = model.Phone,
-            photo = model.Photo,
-            CreatedAt = DateTime.UtcNow,
-            Gender = model.Gender,
-
-            Address = new Address
-            {
-                BuildingNumber = model.BuildingNumber,
-                Street = model.Street,
-                City = model.City
-            },
-
-            HealthRecord = new HealthRecord
-            {
-                Weight = model.CreateHealthRecord.Weight,
-                Height = model.CreateHealthRecord.Height,
-                BloodType = model.CreateHealthRecord.BloodType,
-                Notes = model.CreateHealthRecord.Notes,
-            },
-        };
+        var newMember = mapper.Map<Member>(model);
 
         await unitOfWork.Members.AddAsync(newMember);
 
@@ -52,14 +28,7 @@ public class MemberServices(IUnitOfWork unitOfWork) : IMembersServices
     public async Task<IEnumerable<ListViewMembers>> GetAllMembers()
     {
         var members = await unitOfWork.Members.GetAllAsync();
-        return members.Select(m => new ListViewMembers
-        {
-            Id = m.Id,
-            Name = m.Name,
-            Photo = m.photo,
-            Email = m.Email,
-            Phone = m.Phone,
-        });
+        return mapper.Map<IEnumerable<ListViewMembers>>(members);
     }
 
     public async Task<MemberViewModel?> GetMemberById(int id)
@@ -88,9 +57,6 @@ public class MemberServices(IUnitOfWork unitOfWork) : IMembersServices
             PlanName = Plan!.Name,
 
             Address=$"{member.Address.BuildingNumber}-{member.Address.Street}-{member.Address.City}"
-
-
-
         };
     }
 
@@ -101,14 +67,7 @@ public class MemberServices(IUnitOfWork unitOfWork) : IMembersServices
         {
             return null;
         }
-        return new MemberHealthRecordViewModel
-        {
-            MemberId = members.Id,
-            Weight = members.HealthRecord.Weight,
-            Height = members.HealthRecord.Height,
-            BloodType = members.HealthRecord.BloodType.ToString(), 
-            Notes = members.HealthRecord.Notes
-        };
+        return mapper.Map<MemberHealthRecordViewModel>(members);
     }
 
     public async Task<MemberToUpdateViewModel?> GetMemberToUpdate(int id)
@@ -118,19 +77,9 @@ public class MemberServices(IUnitOfWork unitOfWork) : IMembersServices
         {
             return null;
         }
-        return new MemberToUpdateViewModel
-        {
-            Name = member.Name,
-            photo = member.photo,
-            Email = member.Email,
-            Phone = member.Phone,
-            BuildingNumber = member.Address.BuildingNumber,
-            City = member.Address.City,
-            Street = member.Address.Street
-
-        
-        };
+        return mapper.Map<MemberToUpdateViewModel>(member);
     }
+
     public async Task<bool> UpdateMemberDetails(int id, MemberToUpdateViewModel memberupdate)
     {
         var existingMember = await unitOfWork.Members.GetAsync(m => m.Id == id);
@@ -154,6 +103,7 @@ public class MemberServices(IUnitOfWork unitOfWork) : IMembersServices
         await unitOfWork.SaveChangesAsync();
         return true;
     }
+
     public async Task<bool> DeleteMember(int id)
     {
         var existingMember = await unitOfWork.Members.GetAsync(m => m.Id == id&& m.MemberSessions
@@ -173,11 +123,8 @@ public class MemberServices(IUnitOfWork unitOfWork) : IMembersServices
         return member == null;
     }
 
-
     private async Task<bool> IsPhoneUnique(string phone, int memberId) {
         var member = await unitOfWork.Members.GetAsync(m => m.Id != memberId && m.Phone == phone);
         return member == null;
     }
-
-
 }

@@ -25,6 +25,14 @@ public class GenaricRepository<T> :
 
     }
 
+    public async Task<int> CountAsync(Expression<Func<T, bool>>? filter=null)
+    {
+        IQueryable<T> query = dbset.AsQueryable();
+       return filter is null ? await query.CountAsync() : await query.CountAsync(filter);
+
+
+    }
+
     public async Task<bool> DeleteAsync(int Id)
     {
         
@@ -43,7 +51,14 @@ public class GenaricRepository<T> :
         return await dbset.ToListAsync();
     }
 
-    public async Task<T?> GetAsync(Expression<Func<T,bool>> filter, params Expression<Func<T, object>>[] includes)
+    public async Task<bool> GetAnyAsync(Expression<Func<T, bool>> filter)
+    {
+
+        return await dbset.AnyAsync(filter);
+    }
+
+    public async Task<T?> GetAsync(Expression<Func<T,bool>> filter, params Expression<Func<T, 
+        object>>[] includes)
     {
         IQueryable<T> query = dbset.AsQueryable();
 

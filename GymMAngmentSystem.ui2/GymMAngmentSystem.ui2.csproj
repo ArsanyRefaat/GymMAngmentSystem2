@@ -7,6 +7,56 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="css\**" />
+    <Compile Remove="Images\**" />
+    <Compile Remove="NewFolder\**" />
+    <Compile Remove="wwwroot\css\Images - Copy\**" />
+    <Content Remove="css\**" />
+    <Content Remove="Images\**" />
+    <Content Remove="NewFolder\**" />
+    <Content Remove="wwwroot\css\Images - Copy\**" />
+    <EmbeddedResource Remove="css\**" />
+    <EmbeddedResource Remove="Images\**" />
+    <EmbeddedResource Remove="NewFolder\**" />
+    <EmbeddedResource Remove="wwwroot\css\Images - Copy\**" />
+    <None Remove="css\**" />
+    <None Remove="Images\**" />
+    <None Remove="NewFolder\**" />
+    <None Remove="wwwroot\css\Images - Copy\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="wwwroot\Images\about p1.jpg" />
+    <Content Remove="wwwroot\Images\about p2.jpg" />
+    <Content Remove="wwwroot\Images\about p3.jpg" />
+    <Content Remove="wwwroot\Images\action dots.jpg" />
+    <Content Remove="wwwroot\Images\card-header.jpg" />
+    <Content Remove="wwwroot\Images\dumbbell.jpg" />
+    <Content Remove="wwwroot\Images\edit.jpg" />
+    <Content Remove="wwwroot\Images\Ellipse 7.jpg" />
+    <Content Remove="wwwroot\Images\facebook-f.jpg" />
+    <Content Remove="wwwroot\Images\feature icon.jpg" />
+    <Content Remove="wwwroot\Images\icon.jpg" />
+    <Content Remove="wwwroot\Images\icon.svg" />
+    <Content Remove="wwwroot\Images\info 1.jpg" />
+    <Content Remove="wwwroot\Images\line-md_phone-filled.jpg" />
+    <Content Remove="wwwroot\Images\logo.jpg" />
+    <Content Remove="wwwroot\Images\mdi_whatsapp.jpg" />
+    <Content Remove="wwwroot\Images\message icon.jpg" />
+    <Content Remove="wwwroot\Images\phone icon.jpg" />
+    <Content Remove="wwwroot\Images\search icon.jpg" />
+    <Content Remove="wwwroot\Images\star.svg" />
+    <Content Remove="wwwroot\Images\Theo Vance.jpg" />
+    <Content Remove="wwwroot\Images\twitter.jpg" />
+    <Content Remove="wwwroot\Images\why us images.jpg" />
+    <Content Remove="wwwroot\Images\why us images.svg" />
+    <Content Remove="wwwroot\Images\workout 1.jpg" />
+    <Content Remove="wwwroot\Images\workout 2.jpg" />
+    <Content Remove="wwwroot\Images\workout 3.jpg" />
+    <Content Remove="wwwroot\Images\x-circle 1.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.11">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -16,6 +66,39 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GymMangementSystem.Domain\GymMangementSystem.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\css\bootstrap.min.css" />
+    <None Include="wwwroot\css\style.css" />
+    <None Include="wwwroot\Images\about p1.jpg" />
+    <None Include="wwwroot\Images\about p2.jpg" />
+    <None Include="wwwroot\Images\about p3.jpg" />
+    <None Include="wwwroot\Images\action dots.jpg" />
+    <None Include="wwwroot\Images\card-header.jpg" />
+    <None Include="wwwroot\Images\dumbbell.jpg" />
+    <None Include="wwwroot\Images\edit.jpg" />
+    <None Include="wwwroot\Images\Ellipse 7.jpg" />
+    <None Include="wwwroot\Images\facebook-f.jpg" />
+    <None Include="wwwroot\Images\feature icon.jpg" />
+    <None Include="wwwroot\Images\icon.jpg" />
+    <None Include="wwwroot\Images\icon.svg" />
+    <None Include="wwwroot\Images\info 1.jpg" />
+    <None Include="wwwroot\Images\line-md_phone-filled.jpg" />
+    <None Include="wwwroot\Images\logo.jpg" />
+    <None Include="wwwroot\Images\mdi_whatsapp.jpg" />
+    <None Include="wwwroot\Images\message icon.jpg" />
+    <None Include="wwwroot\Images\phone icon.jpg" />
+    <None Include="wwwroot\Images\search icon.jpg" />
+    <None Include="wwwroot\Images\star.svg" />
+    <None Include="wwwroot\Images\Theo Vance.jpg" />
+    <None Include="wwwroot\Images\twitter.jpg" />
+    <None Include="wwwroot\Images\why us images.jpg" />
+    <None Include="wwwroot\Images\why us images.svg" />
+    <None Include="wwwroot\Images\workout 1.jpg" />
+    <None Include="wwwroot\Images\workout 2.jpg" />
+    <None Include="wwwroot\Images\workout 3.jpg" />
+    <None Include="wwwroot\Images\x-circle 1.jpg" />
   </ItemGroup>
 
 </Project>

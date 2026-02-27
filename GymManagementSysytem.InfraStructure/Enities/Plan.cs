@@ -1,9 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using GymManagementSysytem.InfraStructure.Services.Plan;
+using System.ComponentModel.DataAnnotations;
 
 namespace GymManagementSysytem.InfraStructure.Enities;
 
-public class Plan:BaseEntity
+public class PlanMember:BaseEntity
 {
+    public IEnumerable<PlanViewModel> Select;
+
     [Required]
     public string Name { get; set; }=null!;
     public string Description { get; set; } = null!;

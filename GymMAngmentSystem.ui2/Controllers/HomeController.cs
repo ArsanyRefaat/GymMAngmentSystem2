@@ -1,32 +1,17 @@
-using System.Diagnostics;
-using GymMAngmentSystem.ui2.Models;
+﻿using GymMangementSystem.Domain.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using System.Reflection.Metadata.Ecma335;
 
-namespace GymMAngmentSystem.ui2.Controllers
+namespace GymMAngmentSystem.ui2.Controllers;
+
+public class HomeController(AnalyticsService analyticsSrtvice) :   Controller
 {
-    public class HomeController : Controller
+    public async Task<IActionResult> Index()
     {
-        private readonly ILogger<HomeController> _logger;
-
-        public HomeController(ILogger<HomeController> logger)
-        {
-            _logger = logger;
-        }
-
-        public IActionResult Index()
-        {
-            return View();
-        }
-
-        public IActionResult Privacy()
-        {
-            return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        var analytics= await analyticsSrtvice.GetAnalyticsDataAsync();
+        return View(analytics);
     }
+    
 }
+

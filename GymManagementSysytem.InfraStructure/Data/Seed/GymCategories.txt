@@ -1,0 +1,24 @@
+[
+  {
+    "Name": "GeneralFitness"
+  },
+  {
+    "Name": "Yoga"
+  },
+  {
+    "Name": "Boxing"
+  },
+  {
+    "Name": "CrossFit"
+  },
+  {
+    "Name": "BodyBuilding"
+  },
+  {
+    "Name": "Cardio"
+  },
+
+  {
+    "Name": "PersonalTraining"
+  }
+]

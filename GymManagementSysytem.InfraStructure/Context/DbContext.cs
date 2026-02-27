@@ -12,7 +12,7 @@ public class GymDbContext(DbContextOptions options) : DbContext(options)
     }
     public DbSet<Member> Members=>Set<Member>();
     public DbSet<Trainer> Trainers=>Set<Trainer>();
-    public DbSet<Plan> Plans=>Set<Plan>();
+    public DbSet<PlanMember> Plans=>Set<PlanMember>();
     public DbSet<Session> sessions=>Set<Session>();
     public  DbSet<Category> Categories=>Set<Category>();
 
