@@ -15,7 +15,7 @@ public static class SeederCategory
             return;
         var assembly = Assembly.GetExecutingAssembly();
 
-        var ResourceName = "GymManagementSysytem.InfraStructure.Data.Model.GymCategories.json";
+        var ResourceName = "GymManagementSysytem.InfraStructure.Data.GymCategories.json";
 
         using var Stream = assembly.GetManifestResourceStream(ResourceName);
         if (Stream is null)
@@ -36,7 +36,7 @@ public static class SeederCategory
             return;
         var categoriess = seedCategorise.Select(p => new Category
         {
-            Name= p.Name
+            Name= p.CategoryName
         });
 
         await dbContext.Categories.AddRangeAsync(categoriess);

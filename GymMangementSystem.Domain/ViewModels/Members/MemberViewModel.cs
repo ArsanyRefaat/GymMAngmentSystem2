@@ -16,12 +16,12 @@ public class MemberViewModel
 
     public string Gender { get; set; }
 
-    public DateTime DateOfBirth { get; set; }
+    public DateTime? DateOfBirth { get; set; } = null;
 
-    public string MemberShipSatrtDate { get; set; }
-    public string MemberShipSatrtEndDate { get; set; }
+    public string? MemberShipSatrtDate { get; set; } = null;
+    public string? MemberShipSatrtEndDate { get; set; } = null;
 
-    public string PlanName { get; set; }
+    public string? PlanName { get; set; } = null;
 
     public string Address { get; set; } 
 }

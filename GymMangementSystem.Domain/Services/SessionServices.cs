@@ -38,7 +38,7 @@ public class SessionServices(IUnitOfWork unitOfWork,IMapper mapper) : ISessionSe
 
     public async Task<IEnumerable<SessionViewModel>> GetAllSession()
     {
-        var sessions = await unitOfWork.Sessions.GetAllAsync();
+        var sessions = await unitOfWork.Sessions.GetAllSessionsWithDetails();
 
        var sessionViewModels = mapper.Map<IEnumerable<SessionViewModel>>(sessions);
 
@@ -58,7 +58,7 @@ public class SessionServices(IUnitOfWork unitOfWork,IMapper mapper) : ISessionSe
     public async Task<UpdateSessionViewModel> GetSessionForUpdate(int id)
     {
         var session = await unitOfWork.Sessions.GetAsync(s => s.Id == id,
-                   s => s.Trainer);
+                   s => s.Trainer, s => s.Category);
         if (session == null)
             return null;
 
@@ -85,25 +85,28 @@ public class SessionServices(IUnitOfWork unitOfWork,IMapper mapper) : ISessionSe
         if(session is null)
             return false;  
 
-        bool isValid = await IsValiedToChange(UpdatedSession.TrainerId,
-            UpdatedSession.StartDate,UpdatedSession.EndDate);
+        bool isValid = await IsValiedToChange(
+            UpdatedSession.TrainerId,
+            UpdatedSession.StartDate,
+            UpdatedSession.EndDate,
+            UpdatedSession.Capacity,
+            UpdatedSession.CategoryId);
 
         if(!isValid)
            return false;
 
         session.description = UpdatedSession.Description;
+        session.Capacity = UpdatedSession.Capacity;
+        session.CategoryId = UpdatedSession.CategoryId;
         session.TrainerId = UpdatedSession.TrainerId;
         session.StartDate = UpdatedSession.StartDate;
         session.EndDate = UpdatedSession.EndDate;
 
-
         await unitOfWork.SaveChangesAsync();
 
         return true;
-
-
-
     }
+    
     private async Task<bool> IsValiedToChange(int trainerId,
         DateTime startDate, DateTime endDate, int? capacity=null, int? categoryId = null)
     {

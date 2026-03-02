@@ -1,29 +1,69 @@
 ﻿using AutoMapper;
+using GymManagementSystem.Domain;
+using GymManagementSystem.Domain.Interfaces;
+using GymManagementSystem.Domain.Services;
 using GymManagementSysytem.InfraStructure.Enities;
+using GymManagementSysytem.InfraStructure.Services.UOW;
 using GymManagementSysytem.InfraStructure.UOW;
 using GymMangementSystem.Domain.Interfaces;
 using GymMangementSystem.Domain.ViewModels.Members;
+using Microsoft.AspNetCore.Http;
+using System.Numerics;
 
 namespace GymMangementSystem.Domain.Services;
 
-public class MemberServices(IUnitOfWork unitOfWork, IMapper mapper) : IMembersServices
+public class MemberServices(IUnitOfWork unitOfWork, IMapper mapper, IAttachmentService attachmentService) : IMembersServices
 {
-    public async Task<bool> Create(CreateMemberViewModel model)
+    public async Task<Result> Create(CreateMemberViewModel model, IFormFile? photoFile = null)
     {
-        var member = await unitOfWork.Members.GetAsync(m => m.Email == model.Email || m.Phone == model.Phone);
-        if (member is not null)
+        bool isEmailExist = await unitOfWork.Members.GetAnyAsync(m => m.Email == model.Email);
+
+        if (isEmailExist)
         {
-            return false;
+            return new Result { Success = false, Message = "Email Already Exist" };
+        }
+
+        bool isPhoneExist = await unitOfWork.Members.GetAnyAsync(m => m.Phone == model.Phone);
+
+        if (isPhoneExist)
+        {
+            return new Result { Success = false, Message = "Phone Already Exist" };
+        }
+
+        string? photoFileName = null;
+
+        if (photoFile != null && photoFile.Length > 0)
+        {
+            photoFileName = await attachmentService.UploadAsync(photoFile, "members");
+
+            if (photoFileName == null)
+            {
+                return new Result { Success = false, Message = "Failed to upload photo. Please check the file size and format." };
+            }
         }
 
         var newMember = mapper.Map<Member>(model);
+        newMember.photo = photoFileName;
 
-        await unitOfWork.Members.AddAsync(newMember);
+        try
+        {
+            await unitOfWork.Members.AddAsync(newMember);
+            await unitOfWork.SaveChangesAsync();
+        }
+        catch
+        {
+            // Delete uploaded photo if member creation failed
+            if (photoFileName != null)
+            {
+                await attachmentService.DeleteAsync(photoFileName, "members");
+            }
+            throw;
+        }
 
-        await unitOfWork.SaveChangesAsync();
-
-        return true;
+        return new Result { Success = true, Message = "Member Created Successfully" };
     }
+
+    
 
     public async Task<IEnumerable<ListViewMembers>> GetAllMembers()
     {
@@ -33,31 +73,28 @@ public class MemberServices(IUnitOfWork unitOfWork, IMapper mapper) : IMembersSe
 
     public async Task<MemberViewModel?> GetMemberById(int id)
     {
-        var member = await unitOfWork.Members.GetAsync(m => m.Id == id, m => m.MemberPlans);
+        var member = await unitOfWork.Members.GetAsync(m => m.Id == id,
+             m => m.MemberPlans);
+
         if (member is null)
-        {
             return null;
-        }
-        var Memberplan= member.MemberPlans.FirstOrDefault(
-            m=>m.MemberId==id&&DateTime.UtcNow<m.EndDate);
 
-        var Plan=await unitOfWork.Members.GetAsync(p=>p.Id==Memberplan.Id);
-        return new MemberViewModel
+        MemberPlans? memberPlan = member.MemberPlans.FirstOrDefault(
+            m => m.MemberId == id && DateTime.UtcNow < m.EndDate);
+
+        PlanMember? plan = null;
+
+        if (memberPlan is not null)
         {
-            Id = member.Id,
-            Name = member.Name,
-            photo = member.photo,
-            Email = member.Email,
-            Phone = member.Phone,
-            Gender = member.Gender.ToString(),
-            DateOfBirth = member.DateOfBirth,
+            plan = await unitOfWork.Plans.GetAsync(p => p.Id == memberPlan.PlanId);
+        }
 
-            MemberShipSatrtDate = Memberplan.StartDate.ToString(),
-            MemberShipSatrtEndDate = Memberplan.EndDate.ToString(),
-            PlanName = Plan!.Name,
+        var memberViewModel = mapper.Map<MemberViewModel>(member);
+        memberViewModel.PlanName = plan?.Name;
+        memberViewModel.MemberShipSatrtDate = memberPlan?.StartDate.ToShortDateString();
+        memberViewModel.MemberShipSatrtEndDate = memberPlan?.EndDate.ToShortDateString();
 
-            Address=$"{member.Address.BuildingNumber}-{member.Address.Street}-{member.Address.City}"
-        };
+        return memberViewModel;
     }
 
     public async Task<MemberHealthRecordViewModel?> GetMemberHealthRecordAsync(int Id)
@@ -106,14 +143,26 @@ public class MemberServices(IUnitOfWork unitOfWork, IMapper mapper) : IMembersSe
 
     public async Task<bool> DeleteMember(int id)
     {
-        var existingMember = await unitOfWork.Members.GetAsync(m => m.Id == id&& m.MemberSessions
-        .Any(ms=>ms.Session.StartDate>DateTime.UtcNow));
+        // First check if member exists
+        var existingMember = await unitOfWork.Members.GetAsync(m => m.Id == id, m => m.MemberSessions);
+        
         if (existingMember is null)
         {
             return false;
         }
 
+        // Check if member has future sessions
+        bool hasFutureSessions = existingMember.MemberSessions
+            .Any(ms => ms.Session.StartDate > DateTime.UtcNow);
+
+        if (hasFutureSessions)
+        {
+            return false;
+        }
+
         await unitOfWork.Members.DeleteAsync(id);
+        await unitOfWork.SaveChangesAsync();
+        
         return true;
     }
 

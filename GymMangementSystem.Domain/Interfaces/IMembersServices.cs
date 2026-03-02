@@ -1,10 +1,12 @@
-﻿using GymMangementSystem.Domain.ViewModels.Members;
+﻿using GymManagementSystem.Domain;
+using GymMangementSystem.Domain.ViewModels.Members;
+using Microsoft.AspNetCore.Http;
 
 namespace GymMangementSystem.Domain.Interfaces;
 public interface IMembersServices
 {
     Task<IEnumerable<ListViewMembers>> GetAllMembers();
-    Task <bool> Create(CreateMemberViewModel model);
+    Task<Result> Create(CreateMemberViewModel model, IFormFile? photoFile = null);
 
     Task<MemberViewModel?> GetMemberById(int id);
     Task<MemberHealthRecordViewModel?> GetMemberHealthRecordAsync(int Id);

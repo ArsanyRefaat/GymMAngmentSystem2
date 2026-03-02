@@ -6,7 +6,7 @@ namespace GymMangementSystem.Domain.ViewModels.HealthRecords;
 public class HealthRecordViewModel
 {
     [Required(ErrorMessage = "Blood type is required")]
-    [Range(1,3)]
+    [Range(1, 8, ErrorMessage = "Please select a valid blood type")]
     public Blood BloodType { get; set; }
     [Required(ErrorMessage = "Weight is required")]
     [Range(1, 300, ErrorMessage = "Weight must be between 1 and 300 kg")]

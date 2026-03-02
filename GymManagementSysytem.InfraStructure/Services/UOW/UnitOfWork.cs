@@ -3,6 +3,7 @@ using GymManagementSysytem.InfraStructure.Enities;
 using GymManagementSysytem.InfraStructure.Interfaces;
 using GymManagementSysytem.InfraStructure.Repositories;
 using GymManagementSysytem.InfraStructure.UOW;
+using Microsoft.EntityFrameworkCore;
 
 
 
@@ -22,6 +23,8 @@ public class UnitOfWork : IUnitOfWork
         HealthRecords = new GenaricRepository<HealthRecord>(Context);
         Plans = new GenaricRepository<PlanMember>(Context);
         Categories = new GenaricRepository<Category>(Context);
+        MemberPlans = new GenaricRepository<MemberPlans>(Context);  
+
 
     }
 
@@ -37,16 +40,17 @@ public class UnitOfWork : IUnitOfWork
 
     public IGenaricRepositry<Category> Categories { get; }
 
-    public IGenaricRepositry<MemberPlans> MemberPlans => throw new NotImplementedException();
 
+    public IGenaricRepositry<MemberPlans> MemberPlans { get; }
+    public void Dispose()
+    {
+        _Context.Dispose();
+    }
     public Task<int> SaveChangesAsync()
     {
         return _Context.SaveChangesAsync();
     }
 
-    public void Dispose()
-    {
-        _Context.Dispose();
-    }
+
 }
 
